@@ -37,7 +37,7 @@ h2{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,6vw,48px);color:#ffd98a;t
 <div class="screen on" id="menu">
   <h1>ذيب البادية</h1>
   <small style="opacity:.75">النسخة 29</small>
-  <p class="sub">ليلة بالصحرا.. ذياب جوعانة وقطاع طرق، وما إلك إلا ذراعك</p>
+  <p class="sub">ما في غير بيت الشعر و سلاحك وسط الرمال ...</p>
   <div id="pick"></div>
   <div id="maps" role="group" aria-label="الخريطة"></div>
   <div><button class="btn" id="start">اطلع على البر</button></div>
@@ -788,7 +788,7 @@ function makeSounds(){
   };
 }
 function play(name,vol){if(!AC||muted)return;if(!BANK)BANK=makeSounds();const l=BANK[name],s=AC.createBufferSource(),a=AC.createGain();s.buffer=l[Math.random()*l.length|0];s.playbackRate.value=rand(.94,1.06);a.gain.value=vol;s.connect(a).connect(out());s.start()}
-const sndSwing=()=>{if(once('sw',110))play('sword',.3)};
+const sndSwing=()=>{if(once('sw',110))playSwordSlash();};
 const sndSpear=()=>{if(once('sp',110))play('spear',.8)};
 const sndHit=()=>{if(once('hit',85))play('hit',.75)};
 const sndKill=()=>{if(once('kill',130))play('kill',.9)};
