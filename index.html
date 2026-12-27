@@ -735,7 +735,7 @@ function audio(){if(!AC)try{BANK=null;AC=new(window.AudioContext||window.webkitA
 let master=null;
 function out(){if(!master){master=AC.createGain();master.gain.value=1;master.connect(AC.destination)}return master}
 // filtered noise with a soft attack; the filter sweeps f1 -> f2
-function whoosh(type,f1,f2,dur,vol,delay,q){if(!AC||muted)return;playSwordSlash();const t=AC.currentTime+(delay||0),s=AC.createBufferSource(),f=AC.createBiquadFilter(),a=AC.createGain();
+function whoosh(type,f1,f2,dur,vol,delay,q){if(!AC||muted)return;const t=AC.currentTime+(delay||0),s=AC.createBufferSource(),f=AC.createBiquadFilter(),a=AC.createGain();
   s.buffer=noiseBuf;f.type=type;f.Q.value=q||.8;f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2,t+dur);
   a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(vol,t+Math.min(.02,dur*.3));a.gain.exponentialRampToValueAtTime(.0001,t+dur);
   s.connect(f).connect(a).connect(out());s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
