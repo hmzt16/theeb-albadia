@@ -40,7 +40,7 @@ h2{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,6vw,48px);color:#ffd98a;t
   <p class="sub">ما في غير بيت الشعر و سلاحك وسط الرمال ...</p>
   <div id="pick"></div>
   <div id="maps" role="group" aria-label="الخريطة"></div>
-  <div><button class="btn" id="start">اطلع على البر</button></div>
+  <div><button class="btn" id="start">شمّر وانزل</button></div>
   <div class="help">الحركة: الأسهم أو WASD، وبالموبايل اسحب بإصبعك<br>ركوب الخيل: مسافة أو زر الخيل (بتدعس الأعداء) · السلاح بيضرب لحاله<br>القدرة الخاصة: E أو الزر الأصفر · إيقاف: P<br>لمّ الليرات، وبعد كل موجة بتوصل قافلة السوق<br>كل موجة دقيقة وعشرين ثانية (ودقيقتين مع الزعيم) · اصمد ٢٠ موجة واقضِ على الحنش أبو ثلاث روس</div>
 </div>
 
@@ -86,7 +86,7 @@ h2{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,6vw,48px);color:#ffd98a;t
 <div class="screen" id="over">
   <h2 id="overTitle"></h2>
   <p class="sub" id="overText"></p>
-  <div><button class="btn" id="again">جولة جديدة</button><button class="btn ghost" id="endless">كمّل بلا نهاية</button></div>
+  <div><button class="btn" id="again">رحلة جديدة</button><button class="btn ghost" id="endless">تمضي للأبد</button></div>
 </div>
 
 <style>
@@ -1366,7 +1366,7 @@ function hud(s){
   txt(s.name+' · '+S.kills+' قتيل',14,50,13,'#fbeed3','left');
   if(!S.home){const t=Math.max(0,Math.ceil(S.tl)),clock=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');g.direction='ltr';txt('⏱ '+clock,14,VW<820?76:80,t<=10?26:22,t<=10?'#ff6a3a':'#ffe08a','left');g.direction='rtl'}
   const slim=VW<820;
-  if(S.faza>0){g.globalAlpha=Math.min(1,S.faza);txt('فزعة ربعك لك',VW/2,VH*.52,Math.min(84,VW*.13),'#ffd24a','center','Aref Ruqaa');g.globalAlpha=1}
+  if(S.faza>0){g.globalAlpha=Math.min(1,S.faza);txt('ابشر بالفزعة',VW/2,VH*.52,Math.min(84,VW*.13),'#ffd24a','center','Aref Ruqaa');g.globalAlpha=1}
   const b=enemies.find(e=>e.boss);
   if(b){const bw=Math.min(420,VW*.7),y=slim?92:16;bar((VW-bw)/2,y,bw,12,b.hp/b.max,'#8e1c5a');txt(b.name,VW/2,y+34,20,'#ffd98a','center','Aref Ruqaa')}
   if(banner.t>0){g.globalAlpha=Math.min(1,banner.t);const bw=Math.min(520,VW*.9),by=VH*.28-18,lg2=g.createLinearGradient(VW/2-bw/2,0,VW/2+bw/2,0);lg2.addColorStop(0,'rgba(40,12,2,0)');lg2.addColorStop(.5,'rgba(40,12,2,.7)');lg2.addColorStop(1,'rgba(40,12,2,0)');g.fillStyle=lg2;g.fillRect(VW/2-bw/2,by-38,bw,76);g.fillStyle='#e8b65a';for(const dy of[-38,36])g.fillRect(VW/2-bw*.3,by+dy,bw*.6,2);txt(banner.txt,VW/2,VH*.28,Math.min(52,VW*.09),'#ffe2a6','center','Aref Ruqaa');if(S.wave%5)(S.sub||[]).forEach((q,i)=>txt(q,VW/2,by+66+i*28,Math.min(20,VW*.045),'#fff0cc','center'));g.globalAlpha=1}
