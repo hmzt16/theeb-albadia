@@ -1,0 +1,15 @@
+{
+  "name": "ذيب البادية",
+  "short_name": "ذيب البادية",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1c0f0a",
+  "theme_color": "#1c0f0a",
+  "icons": [
+    {
+      "src": "favicon.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
