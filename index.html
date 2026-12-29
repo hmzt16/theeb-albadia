@@ -120,7 +120,7 @@ body.play #infoBtn{display:block}
 #infoList div:last-child{border:0}#infoList b{color:#ffd24a}
 @media(max-height:460px){#faza{right:105px;bottom:22px}}
 </style>
-<button class="hbtn" id="dash">الخيل 🐎</button>
+<button class="hbtn" id="dash">اندفاع 🐎</button>
 <button class="hbtn" id="skill">القدرة</button>
 <button class="hbtn" id="faza">اطلب فزعة (3)</button>
 <button id="infoBtn">إحصائيات</button>
@@ -957,7 +957,7 @@ function useWeapon(w,i,dt){
 /* ---------- update ---------- */
 const keys={};let stick=null;
 const RIDE=.6;
-const SKILLS=[{name:'دورة السيف',cd:15},{name:'السلوقي',cd:15},{name:'طلقة خارقة',cd:15}];
+const SKILLS=[{name:'السيف الماسح',cd:15},{name:'سليقان',cd:15},{name:'طلقة ثاقبة',cd:15}];
 function skill(){
   if(S&&S.home)return;
   const p=player;if(mode!=='play'||p.skillCd>0)return;p.skillCd=SKILLS[hero].cd;
@@ -1152,7 +1152,7 @@ function openChest(c){
   c.got=true;sndBox();puff(c.x,c.y-12,'#ffd24a',20,150,6);
   const pool=ITEMS.filter(x=>x.id!=='pot'||player.crit<.399).sort(()=>Math.random()-.5),coins=14+S.wave*4;
   const gift=i=>{const it=pool[i],t=TIERS[rollTier(S.wave)];return{id:it.id,name:it.name,desc:it.d(t.m),tier:t,take:()=>it.f(player,t.m)}};
-  const two=[gift(0),Math.random()<.4?{id:'coins',name:coins+' ليرة',desc:'مصاري عالإيد',take:()=>gain(coins)}:gift(1)];
+  const two=[gift(0),Math.random()<.4?{id:'coins',name:coins+' ليرة',desc:'جمع الليرات',take:()=>gain(coins)}:gift(1)];
   mode='chest';document.body.classList.remove('play');stick=null;for(const k in keys)keys[k]=false;
   const el=$('picks');el.textContent='';const born=performance.now();
   for(const o of two){const b=card(o.id,o.name,o.desc,'ببلاش');
@@ -1194,7 +1194,7 @@ function updateHome(dt){
     if(d>8){const m=Math.min(d,h.v*dt);p.x+=dx/d*m;p.y+=dy/d*m;p.dx=dx/d;p.dy=dy/d;if(Math.abs(dx)>6)p.face=dx>0?1:-1;p.dash=.2;p.moving=true;
       if(Math.random()<dt*40)parts.push({x:p.x-p.dx*34,y:p.y+rand(-4,6),vx:-p.dx*80,vy:-rand(10,40),t:.6,m:.6,col:'#efd09a',s:rand(9,17)});
       sndHoof()}
-    else{p.dash=0;p.moving=false;p.face=1;h.step='caravan';h.t=0;banner={txt:'وصلت قافلة السوق',t:3}}
+    else{p.dash=0;p.moving=false;p.face=1;h.step='caravan';h.t=0;banner={txt:'اقبلت القافلة',t:3}}
   }else if(h.step==='caravan'){
     h.cx=W/2+40+580*Math.pow(1-Math.min(1,h.t/3.6),1.6);
     if(h.t<3.6){sndCaravan();for(let i=0;i<3;i++)if(Math.random()<dt*9)parts.push({x:h.cx+60+i*125+rand(-20,20),y:DOOR.y+74+rand(-4,6),vx:rand(10,50),vy:-rand(8,30),t:.7,m:.7,col:'#eab27a',s:rand(8,15)})}
@@ -1369,9 +1369,9 @@ function fx(dt){
 // time of day: [tint colour, darkness]
 function sky(n){const k=(n-1)%5;return[
   {tint:'rgba(255,190,150,.10)',dark:0,name:'الفجر'},
-  {tint:'rgba(255,255,230,.04)',dark:0,name:'الضحى'},
+  {tint:'rgba(255,255,230,.04)',dark:0,name:'الشروق'},
   {tint:'rgba(255,140,40,.20)',dark:.06,name:'العصر'},
-  {tint:'rgba(190,60,80,.24)',dark:.3,name:'المغيب'},
+  {tint:'rgba(190,60,80,.24)',dark:.3,name:'الغروب'},
   {tint:'rgba(20,40,110,.30)',dark:.56,name:'الليل'}][k]}
 function render(){
   g.imageSmoothingQuality=lay.imageSmoothingQuality=hdOn()?'high':'low';
@@ -1572,7 +1572,7 @@ function hud(s){
   if(b){const bw=Math.min(420,VW*.7),y=slim?92:16;bar((VW-bw)/2,y,bw,12,b.hp/b.max,'#8e1c5a');txt(b.name,VW/2,y+34,20,'#ffd98a','center','Aref Ruqaa')}
   if(banner.t>0){g.globalAlpha=Math.min(1,banner.t);const bw=Math.min(520,VW*.9),by=VH*.28-18,lg2=g.createLinearGradient(VW/2-bw/2,0,VW/2+bw/2,0);lg2.addColorStop(0,'rgba(40,12,2,0)');lg2.addColorStop(.5,'rgba(40,12,2,.7)');lg2.addColorStop(1,'rgba(40,12,2,0)');g.fillStyle=lg2;g.fillRect(VW/2-bw/2,by-38,bw,76);g.fillStyle='#e8b65a';for(const dy of[-38,36])g.fillRect(VW/2-bw*.3,by+dy,bw*.6,2);txt(banner.txt,VW/2,VH*.28,Math.min(52,VW*.09),'#ffe2a6','center','Aref Ruqaa');if(S.wave%5)(S.sub||[]).forEach((q,i)=>txt(q,VW/2,by+66+i*28,Math.min(20,VW*.045),'#fff0cc','center'));g.globalAlpha=1}
   const z=$('faza'),zl='اطلب فزعة ('+S.fazaLeft+')';if(z.textContent!==zl)z.textContent=zl;z.style.opacity=S.fazaLeft&&!allies.length?1:.4;
-  const d=$('dash'),dl='الخيل 🐎 ('+p.dashLeft+')';if(d.textContent!==dl)d.textContent=dl;d.style.opacity=p.dashCd>0||p.dashLeft<=0?.4:1;
+  const d=$('dash'),dl='اندفاع 🐎 ('+p.dashLeft+')';if(d.textContent!==dl)d.textContent=dl;d.style.opacity=p.dashCd>0||p.dashLeft<=0?.4:1;
   const k=$('skill');k.style.opacity=p.skillCd>0?.45:1;const lbl=p.skillCd>0?String(Math.ceil(p.skillCd)):SKILLS[hero].name;if(k.textContent!==lbl)k.textContent=lbl;
   if(stick){ell(g,stick.ox,stick.oy,45,45,'rgba(255,230,180,.16)');const dx=stick.x-stick.ox,dy=stick.y-stick.oy,m=Math.hypot(dx,dy),k=m>45?45/m:1;ell(g,stick.ox+dx*k,stick.oy+dy*k,20,20,'rgba(255,230,180,.55)')}
 }
@@ -1656,7 +1656,7 @@ function openShop(){mode='shop';document.body.classList.remove('play');stick=nul
 function resume(){if(S.home){S.wave++;startWave();return}mode='play';show(null);document.body.classList.add('play');player.inv=Math.max(player.inv,1.2)}
 function drawShop(){
   const p=player;
-  $('shopTitle').textContent='سوق القافلة · بعد الموجة '+S.wave;
+  $('shopTitle').textContent=' القافلة · بعد الموجة '+S.wave;
   $('stats').textContent='معك '+S.gold+' ليرة  |  صحة '+p.max+'  ·  درع '+f1(p.armor)+'  ·  ضرر '+Math.round(p.power*100)+'%  ·  سرعة ضرب '+Math.round(p.haste*100)+'%  ·  شفاء '+f1(p.regen);
   const el=$('offers');el.textContent='';
   S.offers.forEach(o=>{
@@ -1674,7 +1674,7 @@ function drawShop(){
 function end(win){
   mode='over';document.body.classList.remove('play');stick=null;
   let best=0;try{best=+localStorage.getItem('badia-best')||0;if(S.wave>best)localStorage.setItem('badia-best',S.wave)}catch(e){}
-  $('overTitle').textContent=win?'ذراعك حمى عرينك يالذيب':'خيرها بغيرها يالذيب';
+  $('overTitle').textContent=win?'ذراعك حمى عرينك يالذيب':'خيرها بغيرها';
   $('overText').textContent='وصلت الموجة '+S.wave+' · قضيت على '+S.kills+(best?' · أحسن موجة سابقة '+best:'');
   $('endless').style.display=win?'':'none';
   if(win){}
