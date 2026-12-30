@@ -41,24 +41,24 @@ h2{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,6vw,48px);color:#ffd98a;t
 .help>div{padding:6px 0}.help>div+div{border-top:1px solid rgba(185,120,58,.4)}
 .help{margin-top:4px;font-size:14px;background:rgba(30,12,6,.72);border:1px solid #b9783a;border-radius:12px;padding:10px 16px;max-width:520px;line-height:1.9}
 .screen{
-  zoom:1.22;
-  padding-bottom:120px;
+  zoom:1.18;
+  padding-bottom:140px;
 }
-.screen {
-  zoom: 1.22;
-  padding-bottom: 120px;
+.screen.on{
+  justify-content:flex-start !important;
+  padding-top:32px !important;
 }
-
-.screen h1,
-.screen .guide-title,
-.screen .help,
-.screen .help * {
-  color: #ffd24a;
-  opacity: 1;
+.screen.on>:first-child{
+  margin-top:0 !important;
 }
-
-.screen .help {
-  background: rgba(30, 12, 6, 0.88);
+#menu h1,#menu .sub,#menu p,#menu small,.screen.on h1{
+  color:#ffd24a !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+#menu .help,#menu .help *{
+  color:#f6e2b3 !important;
+  opacity:1 !important;
 }
 </style>
 <div class="screen on" id="menu">
