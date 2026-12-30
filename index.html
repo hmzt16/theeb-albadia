@@ -44,28 +44,21 @@ h2{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,6vw,48px);color:#ffd98a;t
   zoom:1.22;
   padding-bottom:120px;
 }
-@media (orientation: portrait) and (max-width: 900px) {
-  html, body {
-    overflow: hidden;
-    width: 100vw;
-    height: 100vh;
-  }
+.screen {
+  zoom: 1.22;
+  padding-bottom: 120px;
+}
 
-  canvas#c,
-  .screen.on {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    width: 100vh;
-    height: 100vw;
-    transform: translate(-50%, -50%) rotate(90deg);
-    transform-origin: center center;
-  }
+.screen h1,
+.screen .guide-title,
+.screen .help,
+.screen .help * {
+  color: #ffd24a;
+  opacity: 1;
+}
 
-  .screen.on {
-    overflow-y: auto;
-    zoom: 1;
-  }
+.screen .help {
+  background: rgba(30, 12, 6, 0.88);
 }
 </style>
 <div class="screen on" id="menu">
