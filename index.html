@@ -63,7 +63,7 @@ h2{font-family:'Aref Ruqaa',serif;font-size:clamp(30px,6vw,48px);color:#ffd98a;t
 </style>
 <div class="screen on" id="menu">
   <h1>ذيب البادية</h1>
-  <small style="opacity:.75">النسخة 32</small>
+  <small style="opacity:.75">النسخة 30</small>
   <p class="sub">ليلة بالصحرا.. ذياب جوعانة وقطاع طرق، وما إلك إلا ذراعك</p>
   <div id="pick"></div>
   <div id="maps" role="group" aria-label="الخريطة"></div>
@@ -1154,9 +1154,9 @@ function updateDog(dt){
   if(d.leap>0)d.leap-=dt;
   if(e&&m<e.r+24&&d.cd<=0){d.cd=.5;d.leap=.25;
     if(++d.n%3===0)userPlay('growl',.8); // زمجرة كل ثالث انقضاضة
-    // ينقض على المستهدف واللي جنبه، لحد 4
+    // ينقض على المستهدف واللي جنبه، لحد 3
     const near=q=>Math.hypot(q.x-e.x,q.y-e.y)-q.r-e.r;
-    for(const q of [e,...enemies.filter(q=>q!==e&&q.hp>0&&q.state!=='under'&&near(q)<70).sort((a,b)=>near(a)-near(b)).slice(0,3)]){hit(q,24*d.power,d.x,d.y,120);puff(q.x,q.y,'#e9c58a',5,70,5)}}
+    for(const q of [e,...enemies.filter(q=>q!==e&&q.hp>0&&q.state!=='under'&&near(q)<70).sort((a,b)=>near(a)-near(b)).slice(0,2)]){hit(q,24*d.power,d.x,d.y,120);puff(q.x,q.y,'#e9c58a',5,70,5)}}
 }
 function drawDog(d){
   g.save();g.translate(d.x,d.y);shadow(g,0,2,26);if(d.leap>0)g.translate(0,-Math.sin((1-d.leap/.25)*Math.PI)*22);if(rig(g,'dari',{obj:d,t:time,face:d.face,moving:d.moving})){g.restore();return}g.scale(d.face,1);const r=d.moving?Math.sin(time*20):0;
